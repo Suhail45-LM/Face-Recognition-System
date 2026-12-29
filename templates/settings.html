@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block header %}System Settings{% endblock %}
+{% block content %}
+<div class="max-w-2xl bg-gray-850 rounded-2xl border border-gray-800 p-6 shadow-lg">
+    <div class="space-y-6">
+        <div class="pb-6 border-b border-gray-800">
+            <h3 class="text-lg font-medium text-white mb-2">Database Maintenance</h3>
+            <p class="text-sm text-gray-400 mb-4">Wipe all access logs and activity history. This does not delete enrolled faces.</p>
+            <button onclick="clearLogs()" class="px-4 py-2 bg-red-900/40 text-red-400 border border-red-900/50 hover:bg-red-900/60 rounded-lg text-sm font-semibold transition">
+                <i class="fa-solid fa-eraser mr-2"></i>Clear Activity Logs
+            </button>
+        </div>
+
+        <div>
+            <h3 class="text-lg font-medium text-white mb-2">Engine Optimization</h3>
+            <p class="text-sm text-gray-400 mb-4">Force the Mac Face Engine to re-compile vector arrays for faster recognition.</p>
+            <button onclick="trainModel()" class="px-4 py-2 bg-blue-900/40 text-blue-400 border border-blue-900/50 hover:bg-blue-900/60 rounded-lg text-sm font-semibold transition">
+                <i class="fa-solid fa-microchip mr-2"></i>Re-Train Model
+            </button>
+        </div>
+    </div>
+</div>
+{% endblock %}

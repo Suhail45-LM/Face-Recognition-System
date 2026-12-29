@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block header %}Overview Dashboard{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="col-span-1 lg:col-span-2 bg-gray-850 rounded-2xl border border-gray-800 overflow-hidden shadow-lg">
+        <div class="p-4 border-b border-gray-800 flex justify-between items-center bg-gray-850">
+            <h3 class="font-semibold"><i class="fa-solid fa-video text-red-500 mr-2"></i>Live Feed</h3>
+            <span class="px-2 py-1 text-xs rounded-full bg-green-500/20 text-green-400">Active</span>
+        </div>
+        <img src="/video_feed" class="w-full h-auto object-cover opacity-90 hover:opacity-100 transition duration-300">
+    </div>
+
+    <div class="space-y-6">
+        <div class="grid grid-cols-2 gap-4">
+            <div class="bg-gradient-to-br from-blue-900/40 to-blue-800/20 p-5 rounded-2xl border border-blue-800/30">
+                <div class="text-blue-400 mb-1"><i class="fa-solid fa-users text-xl"></i></div>
+                <div class="text-3xl font-bold">{{ stats.family_count }}</div>
+                <div class="text-xs text-gray-400 mt-1">Known Members</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-900/40 to-purple-800/20 p-5 rounded-2xl border border-purple-800/30">
+                <div class="text-purple-400 mb-1"><i class="fa-solid fa-bolt text-xl"></i></div>
+                <div class="text-3xl font-bold">Safe</div>
+                <div class="text-xs text-gray-400 mt-1">System Status</div>
+            </div>
+        </div>
+
+        <div class="bg-gray-850 rounded-2xl border border-gray-800 p-5">
+            <h3 class="font-semibold mb-4 text-gray-300">Room Lighting</h3>
+            <div class="space-y-3">
+                {% for room in rooms %}
+                <div class="flex items-center justify-between p-3 bg-gray-900 rounded-xl">
+                    <span class="text-sm"><i class="fa-solid fa-lightbulb text-yellow-500 mr-2"></i>{{ room.name }}</span>
+                    <button onclick="toggleLight('{{ room.name }}', this)" class="w-10 h-5 bg-gray-700 rounded-full relative transition focus:outline-none">
+                        <div class="w-5 h-5 bg-gray-400 rounded-full shadow-md transform transition"></div>
+                    </button>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-span-1 lg:col-span-3 bg-gray-850 rounded-2xl border border-gray-800 p-5 mt-2">
+        <h3 class="font-semibold mb-4 text-gray-300">System Logs</h3>
+        <div class="space-y-2">
+            {% for log in stats.recent_activity %}
+            <div class="flex justify-between items-center p-3 hover:bg-gray-800 rounded-lg transition border-l-2 border-blue-500">
+                <div class="flex items-center space-x-3">
+                    <span class="text-sm font-medium">{{ log.event }}</span>
+                    <span class="text-xs text-gray-500">in {{ log.room }}</span>
+                </div>
+                <span class="text-xs text-gray-400"><i class="fa-regular fa-clock mr-1"></i>{{ log.time_str }}</span>
+            </div>
+            {% else %}
+            <p class="text-sm text-gray-500 py-2">No recent activity detected.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

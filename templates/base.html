@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { gray: { 850: '#1f2937', 900: '#111827' } } } } }
+    </script>
+</head>
+<body class="bg-gray-900 text-gray-100 h-screen flex overflow-hidden font-sans">
+    
+    <aside class="w-64 bg-gray-850 border-r border-gray-800 flex flex-col">
+        <div class="p-6 flex items-center space-x-3">
+            <i class="fa-solid fa-house-signal text-blue-500 text-2xl"></i>
+            <span class="text-xl font-bold tracking-wider">Home OS</span>
+        </div>
+        <nav class="flex-1 px-4 space-y-2 mt-4">
+            <a href="/" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition {% if request.path == '/' %}bg-blue-600 hover:bg-blue-600{% endif %}">
+                <i class="fa-solid fa-border-all w-5"></i><span>Dashboard</span>
+            </a>
+            <a href="/recognize" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition {% if request.path == '/recognize' %}bg-blue-600 hover:bg-blue-600{% endif %}">
+                <i class="fa-solid fa-camera-retro w-5"></i><span>Live Camera</span>
+            </a>
+            <a href="/train" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition {% if request.path == '/train' %}bg-blue-600 hover:bg-blue-600{% endif %}">
+                <i class="fa-solid fa-users w-5"></i><span>Family Access</span>
+            </a>
+            <a href="/settings" class="flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-gray-800 transition {% if request.path == '/settings' %}bg-blue-600 hover:bg-blue-600{% endif %}">
+                <i class="fa-solid fa-gear w-5"></i><span>Settings</span>
+            </a>
+        </nav>
+        <div class="p-4 text-xs text-gray-500 text-center border-t border-gray-800">
+            Powered by Mac i7 Engine
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-y-auto">
+        <header class="h-16 border-b border-gray-800 flex items-center justify-between px-8 bg-gray-850/50 backdrop-blur-md sticky top-0 z-10">
+            <h2 class="text-lg font-semibold text-gray-200">{% block header %}{% endblock %}</h2>
+            <div class="flex items-center space-x-4 text-sm text-gray-400">
+                <i class="fa-regular fa-clock"></i>
+                <span id="live-time">{{ current_time }}</span>
+            </div>
+        </header>
+        <div class="p-8">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "home": {
+    "name": "My Smart Home",
+    "location": "Living Room",
+    "timezone": "Asia/Kolkata",
+    "language": "en"
+  },
+  "recognition": {
+    "confidence_threshold": 0.65,
+    "detection_interval": 1.0,
+    "save_unknown_faces": false,
+    "max_faces_per_person": 20,
+    "min_face_size": 100
+  },
+  "automation": {
+    "auto_welcome": true,
+    "auto_lights": true,
+    "lights_off_delay": 30,
+    "temperature_schedule": "day-night",
+    "default_temperature": 22,
+    "night_temperature": 20
+  },
+  "security": {
+    "auto_arm_night": false,
+    "night_start": "22:00",
+    "night_end": "06:00",
+    "alert_sound": "siren",
+    "alert_delay": 10,
+    "emergency_contacts": ["911", "112"]
+  },
+  "notifications": {
+    "notify_family_arrival": true,
+    "notify_unknown_face": true,
+    "notification_method": "sound",
+    "notification_volume": 0.8,
+    "mute_night": false,
+    "mute_start": "23:00",
+    "mute_end": "07:00"
+  },
+  "system": {
+    "camera_resolution": "640x480",
+    "camera_fps": 30,
+    "data_retention_days": 30,
+    "backup_schedule": "weekly",
+    "backup_location": "./backups/",
+    "log_level": "info",
+    "auto_update": true
+  },
+  "rooms": [
+    {"name": "Living Room", "type": "living", "lights": false, "temperature": 22, "occupancy_sensor": true},
+    {"name": "Kitchen", "type": "kitchen", "lights": false, "temperature": 22, "occupancy_sensor": true},
+    {"name": "Bedroom", "type": "bedroom", "lights": false, "temperature": 20, "occupancy_sensor": true},
+    {"name": "Kids Room", "type": "bedroom", "lights": false, "temperature": 21, "occupancy_sensor": true},
+    {"name": "Entrance", "type": "entry", "lights": false, "temperature": 22, "occupancy_sensor": true}
+  ]
+}
